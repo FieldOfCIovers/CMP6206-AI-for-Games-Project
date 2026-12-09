@@ -12,7 +12,7 @@ using JetBrains.Annotations;
 //Delegate allows for a method to be stored within a variable and pass it as an argument. Similar to AS3's Function.
 //Defines the signature that the method uses.
 
-public class FSMManager : MonoBehaviour
+public class sFSMManager : MonoBehaviour
 {
 
     //Can Alternatively be written as:

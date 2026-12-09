@@ -4,7 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-public class ChickenAIManager : MonoBehaviour
+public class sChickenAIManager : MonoBehaviour
 {
     [SerializeField] private GameObject characterObject;
     private Vector3 charPos;
@@ -14,13 +14,13 @@ public class ChickenAIManager : MonoBehaviour
     private int randomChoice;
     private List<int> weightedRandomList = new List<int>();
     
-    FSMManager brain;
+    sFSMManager brain;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         charPos = characterObject.transform.position;
-        brain = new FSMManager();
+        brain = new sFSMManager();
         brain.PushState(MakeDecision);
     }
 
