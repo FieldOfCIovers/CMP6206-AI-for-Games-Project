@@ -892,7 +892,7 @@ GameObject:
   - component: {fileID: 1005844543}
   - component: {fileID: 1005844542}
   - component: {fileID: 1005844541}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: WhiteboxCube (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1004,7 +1004,7 @@ GameObject:
   - component: {fileID: 1063812107}
   - component: {fileID: 1063812106}
   - component: {fileID: 1063812105}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: WhiteboxCube (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1228,7 +1228,7 @@ GameObject:
   - component: {fileID: 1200749809}
   - component: {fileID: 1200749808}
   - component: {fileID: 1200749807}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: WhiteboxCube (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1324,6 +1324,56 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.01, y: 1.4, z: 5.89}
   m_LocalScale: {x: 2.8525999, y: 3.380351, z: 5.2139072}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1359373718
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1359373720}
+  - component: {fileID: 1359373719}
+  m_Layer: 0
+  m_Name: AstarEmpty
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1359373719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359373718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfa15eb7273c41246a1dc2cfce3539a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sGrid
+  player: {fileID: 2032972053}
+  unwalkableMask:
+    serializedVersion: 2
+    m_Bits: 256
+  gridWorldSize: {x: 19, y: 35}
+  nodeRadius: 0.5
+--- !u!4 &1359373720
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359373718}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.26, z: 13.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1581,6 +1631,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf455d012e6ccb345a4b73b4a8a6e539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FSMManager
+--- !u!4 &2032972053 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bb2fdf23f7124454eaa5e612c9092875, type: 3}
+  m_PrefabInstance: {fileID: 2032972049}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1598,3 +1653,4 @@ SceneRoots:
   - {fileID: 808306566}
   - {fileID: 1520395803}
   - {fileID: 2032972049}
+  - {fileID: 1359373720}

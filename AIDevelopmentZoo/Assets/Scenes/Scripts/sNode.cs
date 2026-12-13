@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class sNode
 {
-    [SerializeField] private bool walkable;
-    [SerializeField] private Vector3 worldPos;
+    [SerializeField] public bool walkable;
+    [SerializeField] public Vector3 worldPos;
 
     public sNode(bool _walkable, Vector3 _worldPos)
     {
