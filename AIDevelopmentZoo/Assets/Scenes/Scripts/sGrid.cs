@@ -1,5 +1,7 @@
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 
 public class sGrid : MonoBehaviour
 {
@@ -33,16 +35,43 @@ public class sGrid : MonoBehaviour
             {
                 Vector3 worldPoint = worldBottomLeft + Vector3.right * (x * nodeDiameter + nodeRadius)+ Vector3.forward*(y*nodeDiameter+nodeRadius);
                 bool walkable = !(Physics.CheckSphere(worldPoint, nodeRadius,unwalkableMask));
-                grid[x, y] = new sNode(walkable, worldPoint);
+                grid[x, y] = new sNode(walkable, worldPoint,x,y);
             }
         }
 
     }
 
+    public List<sNode> GetNeighbours(sNode node)
+    {
+        List<sNode> neighbours = new List<sNode>();
+
+        for (int x = -1; x <= 1; x++)
+        {
+            for (int y = -1; y <= 1; y++)
+            {
+                if (x==0 && y == 0)
+                {
+                    continue;
+                }
+
+                int checkX = node.gridX + x;
+                int checkY = node.gridY + y;
+
+                if (checkX>=0&&checkX <gridSizeX && checkY >= 0 && checkY < gridSizeY)
+                {
+                    neighbours.Add(grid[checkX, checkY]);
+                }
+            }
+        }
+        return neighbours;
+    }
+
     public sNode NodeFromWorldPoint(Vector3 worldPosition)
     {
-        float percentX = (worldPosition.x+gridWorldSize.x/2)/ gridWorldSize.x;
-        float percentY = (worldPosition.z + gridWorldSize.y / 2) / gridWorldSize.y;
+        //float percentX = (worldPosition.x+gridWorldSize.x/2)/ gridWorldSize.x;
+        //float percentY = (worldPosition.z + gridWorldSize.y / 2) / gridWorldSize.y;
+        float percentX = (worldPosition.x - transform.position.x + gridWorldSize.x / 2) / gridWorldSize.x;
+        float percentY = (worldPosition.z - transform.position.z + gridWorldSize.y / 2) / gridWorldSize.y;
         percentX = Mathf.Clamp01(percentX);
         percentY = Mathf.Clamp01(percentY);
 
@@ -51,6 +80,8 @@ public class sGrid : MonoBehaviour
         return grid[x, y];
     }
 
+
+    public List<sNode> path;
     private void OnDrawGizmos()
     {
         Gizmos.DrawWireCube(transform.position, new Vector3(gridWorldSize.x, 1, gridWorldSize.y));
@@ -62,6 +93,14 @@ public class sGrid : MonoBehaviour
             {
                 
                 Gizmos.color = (n.walkable) ? Color.white : Color.red;
+                if (path != null)
+                {
+                    if (path.Contains(n))
+                    {
+                        Gizmos.color = Color.green;
+                    }
+                }
+
                 if (playerNode == n)
                 {
                     Gizmos.color = Color.cyan;
