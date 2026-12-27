@@ -5,6 +5,7 @@ using System.Collections.Generic;
 
 public class sGrid : MonoBehaviour
 {
+    public bool displayGridGizmos;
     public Transform player;
     public LayerMask unwalkableMask;
     public Vector2 gridWorldSize;
@@ -14,8 +15,16 @@ public class sGrid : MonoBehaviour
     float nodeDiameter;
     int gridSizeX, gridSizeY;
 
+    public int MaxSize
+    {
+        get
+        {
+            return gridSizeX * gridSizeY;
+        }
+    }
 
-    private void Start()
+
+    private void Awake()
     {
         nodeDiameter = nodeRadius * 2;
         gridSizeX = Mathf.RoundToInt(gridWorldSize.x / nodeDiameter);
@@ -81,30 +90,17 @@ public class sGrid : MonoBehaviour
     }
 
 
-    public List<sNode> path;
+
     private void OnDrawGizmos()
     {
         Gizmos.DrawWireCube(transform.position, new Vector3(gridWorldSize.x, 1, gridWorldSize.y));
 
-        if (grid != null)
+        if (grid != null && displayGridGizmos)
         {
-            sNode playerNode = NodeFromWorldPoint(player.position);
             foreach (sNode n in grid)
             {
                 
                 Gizmos.color = (n.walkable) ? Color.white : Color.red;
-                if (path != null)
-                {
-                    if (path.Contains(n))
-                    {
-                        Gizmos.color = Color.green;
-                    }
-                }
-
-                if (playerNode == n)
-                {
-                    Gizmos.color = Color.cyan;
-                }
                 Gizmos.DrawCube(n.worldPos, Vector3.one * (nodeDiameter - .1f));
             }
         }

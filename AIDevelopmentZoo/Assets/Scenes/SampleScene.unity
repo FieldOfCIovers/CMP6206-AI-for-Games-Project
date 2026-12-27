@@ -317,13 +317,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13052616, y: 0, z: 0, w: 0.9914449}
-  m_LocalPosition: {x: -3.66, y: 2.99, z: -3.66}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -3.66, y: 31.52, z: 27.85}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1520395803}
-  m_LocalEulerAnglesHint: {x: 15, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1339,6 +1339,7 @@ GameObject:
   - component: {fileID: 1359373720}
   - component: {fileID: 1359373719}
   - component: {fileID: 1359373721}
+  - component: {fileID: 1359373722}
   m_Layer: 0
   m_Name: AstarEmpty
   m_TagString: Untagged
@@ -1358,6 +1359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfa15eb7273c41246a1dc2cfce3539a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sGrid
+  displayGridGizmos: 1
   player: {fileID: 2032972053}
   unwalkableMask:
     serializedVersion: 2
@@ -1391,8 +1393,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 807e64eef56155147ae19872169e8dc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sAstar
-  seeker: {fileID: 2032972053}
-  target: {fileID: 1647330432}
+--- !u!114 &1359373722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359373718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: addcac81648871546bc7e29149b94a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sPathReqM
 --- !u!1 &1520395802
 GameObject:
   m_ObjectHideFlags: 0
@@ -1727,6 +1739,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bb2fdf23f7124454eaa5e612c9092875, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2032972051}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bb2fdf23f7124454eaa5e612c9092875, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2032972054}
   m_SourcePrefab: {fileID: 100100000, guid: bb2fdf23f7124454eaa5e612c9092875, type: 3}
 --- !u!1 &2032972050 stripped
 GameObject:
@@ -1763,6 +1778,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bb2fdf23f7124454eaa5e612c9092875, type: 3}
   m_PrefabInstance: {fileID: 2032972049}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2032972054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2032972050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3dc07923a2ef5c4a82503ac8b09012e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unit
+  target: {fileID: 1647330432}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

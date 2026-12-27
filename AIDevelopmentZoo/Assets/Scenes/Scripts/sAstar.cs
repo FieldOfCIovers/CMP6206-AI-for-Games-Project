@@ -1,77 +1,93 @@
 using UnityEngine;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
+using System.Diagnostics;
 
 public class sAstar : MonoBehaviour
 {
-    public Transform seeker, target;
-
-
+    sPathReqM PathReq;
     sGrid grid;
 
     private void Awake()
     {
+        PathReq = GetComponent<sPathReqM>();
         grid = GetComponent<sGrid>();
     }
 
     private void Update()
     {
-        FindPath(seeker.position, target.position);
+        
     }
 
-    void FindPath(Vector3 startPos, Vector3 targPos)
+    public void StartFindPath(Vector3 startPos,Vector3 targetPos)
     {
+        StartCoroutine(FindPath(startPos, targetPos));
+    }
+
+    IEnumerator FindPath(Vector3 startPos, Vector3 targPos)
+    {
+        Stopwatch sw= new Stopwatch();
+        sw.Start();
+
+        Vector3[] waypoints = new Vector3[0];
+        bool pathSuccess = false;
+
         sNode startNode = grid.NodeFromWorldPoint(startPos);
         sNode targetNode = grid.NodeFromWorldPoint(targPos);
 
-        List<sNode> openset = new List<sNode>();
-        HashSet<sNode> closedSet = new HashSet<sNode>();
-        openset.Add(startNode);
-
-        while (openset.Count > 0)
+        if(startNode.walkable && targetNode.walkable)
         {
-            sNode currentNode = openset[0];
-            for (int i = 1; i < openset.Count; i++)
+            sHeap<sNode> openset = new sHeap<sNode>(grid.MaxSize);
+            HashSet<sNode> closedSet = new HashSet<sNode>();
+            openset.Add(startNode);
+
+            while (openset.Count > 0)
             {
-                if (openset[i].fCost < currentNode.fCost || openset[i].fCost == currentNode.fCost && openset[i].hCost < currentNode.hCost)
+                sNode currentNode = openset.RemoveFirst();
+                closedSet.Add(currentNode);
+
+                if (currentNode == targetNode)
                 {
-                    currentNode = openset[i];
+                    sw.Stop();
+                    print("Path Found: " + sw.ElapsedMilliseconds + "ms");
+                    pathSuccess = true;
+
+                    break;
                 }
-            }
-            openset.Remove(currentNode);
-            closedSet.Add(currentNode);
 
-            if (currentNode == targetNode)
-            {
-                RetracePath(startNode,targetNode);
-                return;
-            }
-
-            foreach (sNode neighbour in grid.GetNeighbours(currentNode))
-            {
-                if (!neighbour.walkable || closedSet.Contains(neighbour))
+                foreach (sNode neighbour in grid.GetNeighbours(currentNode))
                 {
-                    continue;
-                }
-                int newMovementCostToNeighbour = currentNode.gCost + GetDistance(currentNode, neighbour);
-                if (newMovementCostToNeighbour<neighbour.gCost|| !openset.Contains(neighbour))
-                {
-                    neighbour.gCost = newMovementCostToNeighbour;
-                    neighbour.hCost = GetDistance(neighbour, targetNode);
-                    neighbour.parent = currentNode;
-
-                    if (!openset.Contains(neighbour))
+                    if (!neighbour.walkable || closedSet.Contains(neighbour))
                     {
-                        openset.Add(neighbour);
+                        continue;
                     }
-                }
+                    int newMovementCostToNeighbour = currentNode.gCost + GetDistance(currentNode, neighbour);
+                    if (newMovementCostToNeighbour < neighbour.gCost || !openset.Contains(neighbour))
+                    {
+                        neighbour.gCost = newMovementCostToNeighbour;
+                        neighbour.hCost = GetDistance(neighbour, targetNode);
+                        neighbour.parent = currentNode;
 
+                        if (!openset.Contains(neighbour))
+                        {
+                            openset.Add(neighbour);
+                        }
+                    }
+
+                }
             }
         }
+        yield return null;
+        if (pathSuccess)
+        {
+            waypoints = RetracePath(startNode, targetNode);
+        }
+        PathReq.FinishedProcessingPath(waypoints, pathSuccess);
     }
 
-    void RetracePath(sNode startNode,sNode endNode)
+    Vector3[] RetracePath(sNode startNode,sNode endNode)
     {
         List<sNode> path = new List<sNode>();
         sNode currentNode = endNode;
@@ -81,9 +97,27 @@ public class sAstar : MonoBehaviour
             path.Add(currentNode);
             currentNode = currentNode.parent;
         }
-        path.Reverse();
+        Vector3[] waypoints = SimplifyPath(path);
+        Array.Reverse(waypoints);
+        return waypoints;
+    }
 
-        grid.path = path;
+    Vector3[] SimplifyPath(List<sNode> path)
+    {
+        List<Vector3> waypoints = new List<Vector3>();
+        Vector2 directionOld = Vector2.zero;
+
+        for (int i = 1; i < path.Count; i++)
+        {
+            Vector2 directionNew = new Vector2(path[i - 1].gridX - path[i].gridX, path[i - 1].gridY - path[i].gridY);
+            if (directionNew != directionOld)
+            {
+                waypoints.Add(path[i].worldPos);
+            }
+            directionOld = directionNew;
+        }
+
+        return waypoints.ToArray();
     }
 
     int GetDistance(sNode nodeA, sNode nodeB)
