@@ -1739,9 +1739,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bb2fdf23f7124454eaa5e612c9092875, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2032972051}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bb2fdf23f7124454eaa5e612c9092875, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2032972054}
   m_SourcePrefab: {fileID: 100100000, guid: bb2fdf23f7124454eaa5e612c9092875, type: 3}
 --- !u!1 &2032972050 stripped
 GameObject:
@@ -1760,7 +1757,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebf8c57364314fa40bfb6f253983882e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChickenAIManager
+  spawnHeight: 10
+  seedPrefab: {fileID: 8694027391434672305, guid: ede34108d8ae02b4ca89f94ea280984f, type: 3}
   characterObject: {fileID: 2032972050}
+  wanderRadius: 10
+  idleTime: 5
+  eatDistance: 1
+  finalApproachRange: 3
+  reachDistance: 0.5
+  speed: 5
 --- !u!114 &2032972052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1778,19 +1783,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bb2fdf23f7124454eaa5e612c9092875, type: 3}
   m_PrefabInstance: {fileID: 2032972049}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2032972054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2032972050}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3dc07923a2ef5c4a82503ac8b09012e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Unit
-  target: {fileID: 1647330432}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
